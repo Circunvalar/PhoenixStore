@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Pago de prueba - Mercado Pago (Sandbox)</title>
+</head>
+<body>
+<h1>Pago de prueba (Sandbox)</h1>
+
+<div style="color:red" th:if="${error}" th:text="${error}"></div>
+
+<form method="get" th:action="@{/pago/crear}">
+    <label>Monto (COP):</label>
+    <label>
+        <input name="monto" step="0.01" type="number" value="10000"/>
+    </label>
+    <br/>
+    <label>Descripción:</label>
+    <label>
+        <input name="descripcion" type="text" value="Orden de prueba"/>
+    </label>
+    <br/><br/>
+    <button type="submit">Pagar con Mercado Pago</button>
+</form>
+
+<p>Use usuarios y tarjetas de prueba de Mercado Pago para validar el flujo.</p>
+</body>
+</html>

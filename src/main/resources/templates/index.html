@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Inicio</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <section class="hero">
+        <h1>Bienvenido a PhoenixStore 🔥</h1>
+        <p>Tu destino para los mejores productos tecnológicos y de entretenimiento.</p>
+        <a class="btn btn-primary" href="/login">Iniciar Sesión</a>
+    </section>
+
+    <section class="container">
+        <h2 style="text-align:center; margin-top: 3rem;">Explora nuestras categorías</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <img alt="Tecnología" src="/img/tecnologia.png">
+                <div class="card-body">
+                    <h4>Tecnología</h4>
+                    <p>Encuentra los gadgets más modernos.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img alt="Moda" src="/img/moda.png">
+                <div class="card-body">
+                    <h4>Moda</h4>
+                    <p>Estilo y tendencias para todos.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img alt="Hogar" src="/img/hogar.png">
+                <div class="card-body">
+                    <h4>Hogar</h4>
+                    <p>Mejora tu entorno con lo último en decoración.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Procesar Pago</title>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body>
+<h1>Resumen de tu compra</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Producto</th>
+        <th>Precio</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="producto : ${productos}">
+        <td th:text="${producto.nombre}"></td>
+        <td th:text="${producto.precio}"></td>
+    </tr>
+    </tbody>
+</table>
+<h2>Procesando tu pago...</h2>
+<script>
+    const mp = new MercadoPago('APP_USR-213ffc27-57a8-4201-b88b-58a09cd202e9', {
+        locale: 'es-AR'
+    });
+
+    mp.checkout({
+        preference: {
+            id: /*[[${preferenceId}]]*/'[[${preferenceId}]]'
+        },
+        autoOpen: true // Abre automáticamente la ventana de pago
+    });
+</script>
+
+</body>
+</html>

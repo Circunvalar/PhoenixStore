@@ -1,0 +1,57 @@
+<!-- html -->
+<!DOCTYPE html>
+<html lang="es"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tienda - PhoenixStore</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section>
+        <h2 class="mb-4 text-center fw-bold" style="color:var(--color-primary-dark)">Nuestros Productos</h2>
+
+        <!-- 🔥 ALERTA DE LIMITE DE ITEMS -->
+        <div class="alert alert-warning text-center w-75 mx-auto"
+             th:if="${param.error != null and param.error[0] == 'MaximoItems'}">
+            No puedes agregar más de <strong>30 artículos</strong> al carrito.
+        </div>
+
+
+        <!-- card-grid usa la regla CSS existente; se añade justify-items para centrar y evitar que 1 elemento se estire -->
+        <div class="card-grid" style="justify-items:center; align-items:start;" th:if="${productos != null}">
+            <div class="card product-card" style="width:100%; max-width:360px;"
+                 th:each="producto : ${productos}">
+                <img style="height:200px; object-fit:contain; width:100%;"
+                     th:alt="${producto.nombre}"
+                     th:src="@{'/img/productos/' + ${producto.imagenUrl}}">
+
+                <div class="card-body text-center">
+                    <h4 class="fw-bold" th:text="${producto.nombre}"></h4>
+                    <p class="small text-muted" th:text="${producto.descripcion}"></p>
+
+                    <p class="mb-1"><strong>Categoría:</strong>
+                        <span th:text="${producto.categoria.nombre}"></span></p>
+
+                    <p class="fw-bold fs-5" style="color: var(--color-primary-dark);">
+                        $<span th:text="${#numbers.formatInteger(producto.precio, 0, 'POINT')}"></span>
+                    </p>
+                </div>
+
+                <div class="card-footer bg-transparent border-0 text-center mb-3">
+                    <a class="btn btn-primary w-100"
+                       th:href="@{/cliente/carrito/agregar/{id}(id=${producto.id})}">
+                        <i class="bi bi-cart-plus"></i> Agregar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5" th:if="${#lists.isEmpty(productos)}">
+            <h5 class="text-muted">No se encontraron productos.</h5>
+        </div>
+    </section>
+</main>
+</body>
+</html>

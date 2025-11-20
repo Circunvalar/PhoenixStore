@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">PhoenixStore</title>
+    <link rel="stylesheet" th:href="@{/css/phoenixstore.css}">
+</head>
+
+<body>
+<div class="layout-wrapper">
+
+    <!-- 🔻 HEADER COMPACTO -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- 🔥 Marca -->
+            <div class="brand">
+                <a class="brand-link" th:href="@{/}">
+                    <img alt="PhoenixStore Logo" class="brand-logo" th:src="@{/logo.png}">
+                    <span class="brand-text">PhoenixStore</span>
+                </a>
+            </div>
+
+            <!-- 🛍️ Navegación -->
+            <nav class="main-nav">
+                <a class="btn btn-outline" th:href="@{/}">Inicio</a>
+                <a class="btn btn-outline" th:href="@{/cliente/store}">Tienda</a>
+            </nav>
+
+            <!-- 👤 Controles de usuario -->
+            <div class="user-controls">
+                <!-- Usuario autenticado -->
+                <div class="user-logged header-actions" th:if="${session.usuario != null}">
+                    <a class="btn btn-cart" th:href="@{/cliente/carrito}">🛒 Carrito</a>
+                    <span class="user-name" th:text="${session.usuario.nombres}"></span>
+                    <a class="btn btn-primary" th:href="@{/logout}">Salir</a>
+                </div>
+
+                <!-- Invitado -->
+                <div class="user-guest header-actions" th:if="${session.usuario == null}">
+                    <a class="btn btn-primary" th:href="@{/login}">Entrar</a>
+                    <a class="btn btn-secondary" th:href="@{/cliente/registro}">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 📦 CONTENIDO PRINCIPAL -->
+    <main class="main-content" layout:fragment="content">
+        <!-- contenido dinámico -->
+    </main>
+
+    <!-- ⚙️ FOOTER SIMPLE -->
+    <footer class="site-footer">
+        <small>© 2025 PhoenixStore</small>
+    </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<main layout:fragment="content">
+
+    <div class="form-container">
+        <h2>Completa tu información</h2>
+
+        <!-- Mensajes opcionales -->
+        <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <form method="post" th:action="@{/cliente/guardar-detalle}" th:object="${cliente}">
+
+            <div class="form-control">
+                <label for="direccion">Dirección</label>
+                <input id="direccion" required th:field="*{direccion}" type="text">
+            </div>
+
+            <div class="form-control">
+                <label for="ciudad">Ciudad</label>
+                <input id="ciudad" required th:field="*{ciudad}" type="text">
+            </div>
+
+            <div class="form-control">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" required th:field="*{telefono}" type="text">
+            </div>
+
+            <div class="form-control">
+                <label for="documento">Número de documento</label>
+                <input id="documento" required th:field="*{numerodocumento}" type="text">
+            </div>
+
+            <button class="btn btn-primary w-100 mt-3" type="submit">
+                Guardar y continuar al pago
+            </button>
+        </form>
+
+    </div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito de Compras</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <section class="cart">
+        <h2 class="cart-title">Tu carrito</h2>
+
+        <!-- 🔥 ALERTA DE LIMITE DE ITEMS -->
+        <div class="alert alert-warning text-center w-75 mx-auto"
+             th:if="${param.error != null and param.error[0] == 'MaximoItems'}">
+            No puedes agregar más de <strong>30 artículos</strong> al carrito.
+        </div>
+
+
+        <!-- 🧺 Carrito vacío -->
+        <div class="cart-empty" th:if="${#lists.isEmpty(carrito)}">
+            <p>Tu carrito está vacío.</p>
+            <a class="btn btn-primary" href="/cliente/store">Explorar tienda</a>
+        </div>
+
+        <!-- 🧾 Lista de productos -->
+        <div class="cart-list" th:unless="${#lists.isEmpty(carrito)}">
+            <div class="cart-item" th:each="item : ${carrito}">
+                <div class="cart-left">
+                    <img alt="Producto"
+                         class="cart-img" th:src="@{'/img/productos/' + ${item.producto.imagenUrl}}">
+                    <div>
+                        <h6 th:text="${item.producto.nombre}"></h6>
+                        <p th:text="'$' + ${#numbers.formatDecimal(item.producto.precio, 1, 'COMMA', 2, 'POINT')} + ' (IVA inc.)'"></p>
+                    </div>
+                </div>
+
+                <div class="cart-right">
+                    <div class="qty-control">
+                        <a th:href="@{'/cliente/carrito/disminuir/' + ${item.producto.id}}">−</a>
+                        <span th:text="${item.cantidad}"></span>
+                        <a th:href="@{'/cliente/carrito/aumentar/' + ${item.producto.id}}">+</a>
+                    </div>
+
+                    <span class="subtotal"
+                          th:text="'$' + ${#numbers.formatDecimal(item.producto.precio * item.cantidad, 1, 'COMMA', 2, 'POINT')}"></span>
+
+                    <a class="remove"
+                       th:href="@{'/cliente/carrito/eliminar/' + ${item.producto.id}}"><i class="bi bi-trash"></i></a>
+                </div>
+            </div>
+
+            <!-- 🧮 Total -->
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}"></strong>
+            </div>
+
+            <!-- ⚙️ Acciones -->
+            <div class="cart-actions">
+                <a class="btn btn-outline-danger" href="/cliente/carrito/vaciar">Vaciar</a>
+                <a class="btn btn-success" href="/cliente/carrito/checkout">Pagar</a>
+                <a class="btn btn-success" href="/cliente/store">Volver a la Tienda</a>
+            </div>
+        </div>
+    </section>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</main>
+</body>
+</html>

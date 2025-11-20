@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado del Pago</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container mt-5 mb-5">
+        <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+            <!-- 🧾 Título principal -->
+            <h2 class="fw-bold mb-4 text-primary"
+                th:text="'Estado del pago: ' + (${estado} ?: 'Desconocido')">
+                Estado del pago
+            </h2>
+
+            <!-- ✅ Detalles del pago SOLO si fue aprobado -->
+            <div class="p-3 bg-light rounded-3 text-start mx-auto"
+                 style="max-width: 500px;" th:if="${#strings.equalsIgnoreCase(estado, 'success')
+                        or #strings.equalsIgnoreCase(estado, 'approved')
+                        or #strings.equalsIgnoreCase(estado, 'aprobado')}">
+                <p class="mb-2"><strong>ID del Pago:</strong> <span th:text="${paymentId} ?: '-'"></span></p>
+                <p class="mb-2"><strong>ID de la Orden:</strong> <span th:text="${orderId} ?: '-'"></span></p>
+            </div>
+
+            <!-- 💬 Mensajes dinámicos -->
+            <div class="mt-4">
+
+                <!-- 🟢 Pago aprobado -->
+                <div class="alert alert-success rounded-3 shadow-sm"
+                     th:if="${#strings.equalsIgnoreCase(estado, 'success')
+                            or #strings.equalsIgnoreCase(estado, 'approved')
+                            or #strings.equalsIgnoreCase(estado, 'aprobado')}">
+                    ✅ ¡Tu pago fue aprobado con éxito!<br>
+                    📄 La factura llegará a tu correo electrónico registrado en unos momentos.<br>
+                    ¡Gracias por tu compra en <strong>PhoenixStore</strong>!
+                </div>
+
+                <!-- 🟠 Pago pendiente -->
+                <div class="alert alert-warning rounded-3 shadow-sm"
+                     th:if="${#strings.equalsIgnoreCase(estado, 'pending')
+                            or #strings.equalsIgnoreCase(estado, 'pendiente')}">
+                    ⏳ Tu pago está pendiente o aún no fue confirmado.<br>
+                    🛒 Tu carrito sigue disponible para intentar nuevamente cuando desees.
+                </div>
+
+                <!-- 🔴 Pago fallido o rechazado -->
+                <div class="alert alert-danger rounded-3 shadow-sm"
+                     th:if="${#strings.equalsIgnoreCase(estado, 'failure')
+                            or #strings.equalsIgnoreCase(estado, 'rejected')
+                            or #strings.equalsIgnoreCase(estado, 'fallido')}">
+                    ❌ El pago fue rechazado o fallido.<br>
+                    🛒 Tu carrito sigue disponible para intentar nuevamente la compra.
+                </div>
+            </div>
+
+            <!-- 🎯 Botones de acción -->
+            <div class="mt-5">
+                <a class="btn btn-primary rounded-pill px-4 py-2 shadow-sm" href="/cliente/store">
+                    🛍️ Seguir comprando
+                </a>
+            </div>
+
+        </div>
+    </div>
+</main>
+</body>
+</html>
